@@ -1,19 +1,17 @@
-/* Lora for names, titles and menu; Times New Roman for text; Gentium Basic for dates and details */
+/* One text style everywhere: Times New Roman 16px, like the Home text.
+   Lora only for the name, page titles, section headings and the menu. */
 :root {
   --lora: "Lora", Georgia, serif;
   --times: "Times New Roman", Tinos, Times, serif;
-  --gentium: "Gentium Basic", "Gentium Book Basic", Georgia, serif;
   --ink: #1b1b1b;
-  --soft: #44474d;
-  --muted: #676b72;
   --rule: #e3e3e3;
   --link: #1d4f91;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: #fff; color: var(--ink);
-  font-family: var(--times); font-size: 16px; line-height: 1.5; }
-main { flex: 1 0 auto; padding: 52px 0 64px; }
+  font-family: var(--times); font-size: 16px; line-height: 1.6; }
+main { flex: 1 0 auto; padding: 52px 0 56px; }
 p { margin: 0; }
 a { color: var(--link); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 2px; }
@@ -38,49 +36,36 @@ h2 { font-family: var(--lora); font-weight: 600; font-size: 25.33px; line-height
 
 /* Home */
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 56px; align-items: start; }
-.role { font-family: var(--lora); font-size: 18.67px; line-height: 1.5; color: var(--soft); margin: 4px 0 26px; }
-.bio { line-height: 1.6; max-width: 620px; }
-.portrait { width: 260px; height: auto; display: block; border-radius: 3px; }
-.contact { display: grid; grid-template-columns: 0.9fr 1.5fr 0.7fr; gap: 28px; }
-.label { font-family: var(--gentium); font-size: 14.67px; color: var(--muted); margin-bottom: 4px; }
+.hero p { margin-bottom: 14px; }
+.hero .role { margin: 2px 0 22px; }
+.portrait { width: 260px; height: auto; display: block; border-radius: 3px; margin-top: 8px; }
 
-/* Year rows (About, Teaching) */
+/* Year rows (Research conferences, Teaching) */
 .rows { border-top: 1px solid var(--rule); }
-.row { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
-.row.compact { padding: 11px 0; }
-.when { font-family: var(--gentium); font-size: 14.67px; line-height: 1.55; color: var(--muted); padding-top: 3px; }
-.t { font-size: 17.33px; line-height: 1.4; }
-.m { font-family: var(--gentium); font-size: 14.67px; line-height: 1.65; color: var(--soft); }
-.row .m:first-of-type { margin-top: 2px; }
-.note { font-family: var(--gentium); font-size: 14.67px; color: var(--muted); }
 .rows.first { margin-top: 24px; }
+.row { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 24px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.row.compact { padding: 10px 0; }
 
 /* Papers */
 .papers { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
-.papers li { padding: 16px 0; border-bottom: 1px solid var(--rule); }
-.pt { font-size: 17.33px; line-height: 1.4; }
-.pm { color: var(--soft); margin-top: 4px; }
+.papers li { padding: 14px 0; border-bottom: 1px solid var(--rule); }
 
-/* Lists and references */
-ul.plain { margin: 0; padding-left: 20px; }
-ul.plain li { margin: 0 0 6px; }
-.refs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.refs .m { margin-top: 2px; }
+/* Contact at the end of every page */
+.contact-end ul { margin: 0; padding-left: 20px; }
+.contact-end li { margin: 0 0 4px; }
 
 /* Footer */
 footer { border-top: 1px solid var(--rule); }
-footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding-top: 18px; padding-bottom: 28px;
-  font-family: var(--gentium); font-size: 14.67px; color: var(--muted); }
+footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding-top: 18px; padding-bottom: 28px; color: #5b5e64; }
 
 /* Phones */
 @media (max-width: 720px) {
   .wrap { padding: 0 20px; }
-  main { padding: 34px 0 52px; }
+  main { padding: 34px 0 44px; }
   h1 { font-size: 36px; }
   h2 { font-size: 22px; margin-top: 38px; }
-  .hero { grid-template-columns: 1fr; gap: 24px; }
-  .portrait { order: -1; width: 200px; }
-  .contact, .refs { grid-template-columns: 1fr; gap: 16px; }
+  .hero { grid-template-columns: 1fr; gap: 20px; }
+  .portrait { order: -1; width: 200px; margin-top: 0; }
   .row { grid-template-columns: 1fr; gap: 2px; }
   nav ul { gap: 4px 18px; }
 }
